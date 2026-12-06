@@ -4,6 +4,8 @@
 
 An unofficial, reversible customization for Kimi Code Desktop on Windows: startup animation, adaptive wallpapers, sidebar colors, and chat backgrounds.
 
+<img width="2677" height="1750" alt="屏幕截图 2026-12-07 041022" src="https://github.com/user-attachments/assets/244de24f-55ae-401b-a892-6767358027c7" />
+
 ---
 
 ## 中文
