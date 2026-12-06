@@ -1,4 +1,4 @@
-# Kimi Custom UI
+# Kimi Code Custom UI
 
 为 Windows 版 Kimi Code Desktop 添加启动动画、自适应壁纸、侧栏配色和聊天背景。非官方补丁，可随时卸载恢复。
 
