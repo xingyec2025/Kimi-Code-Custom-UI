@@ -1,0 +1,11 @@
+{
+  "image": "assets/light-wallpaper.jpg",
+  "tone": "auto",
+  "overlayOpacity": 0.45,
+  "sidebars": "auto",
+  "contentSide": "right",
+  "backgroundPosition": "42% center",
+  "chatBackground": "image",
+  "chatOverlayOpacity": 0.72,
+  "chatBackgroundPosition": "50% center"
+}

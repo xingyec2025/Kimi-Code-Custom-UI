@@ -1,0 +1,435 @@
+:root {
+  --kimi-home-image: url("/kimi-custom-ui/assets/dark-wallpaper.jpg");
+  --kimi-home-position: 62% center;
+  --kimi-home-overlay: rgba(0, 0, 0, 0);
+  --kimi-overlay-opacity: 0.45;
+  --kimi-chat-position: 50% center;
+  --kimi-chat-bg: #f4f4f6;
+  --kimi-chat-overlay: rgba(244, 244, 246, 0.72);
+}
+
+html[data-kimi-resolved-theme="dark"] {
+  --kimi-chat-bg: #0d1220;
+  --kimi-chat-overlay: rgba(13, 18, 32, 0.72);
+}
+
+html[data-kimi-image-tone="dark"][data-kimi-resolved-theme="light"] {
+  --kimi-home-overlay: rgba(255, 255, 255, var(--kimi-overlay-opacity));
+}
+
+html[data-kimi-image-tone="light"][data-kimi-resolved-theme="dark"] {
+  --kimi-home-overlay: rgba(0, 0, 0, var(--kimi-overlay-opacity));
+}
+
+.chat-layout:has(.empty-composer) {
+  isolation: isolate;
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(90deg, rgba(6, 12, 31, 0.16) 0%, rgba(6, 12, 31, 0.04) 52%, rgba(6, 12, 31, 0) 100%),
+    var(--kimi-home-image);
+  background-position: var(--kimi-home-position);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.chat-layout:has(.empty-composer)::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: var(--kimi-home-overlay);
+  content: "";
+  pointer-events: none;
+}
+
+.chat-layout:has(.empty-composer) .chat-main {
+  position: relative;
+  z-index: 1;
+}
+
+.chat-layout:has(.empty-composer) .content-wrap.align-center {
+  width: min(600px, calc(100% - 48px));
+  max-width: min(600px, calc(100% - 48px));
+  margin-right: auto;
+  margin-left: clamp(24px, 5%, 72px);
+}
+
+html[data-kimi-content-side="right"] .chat-layout:has(.empty-composer) .content-wrap.align-center {
+  margin-right: clamp(24px, 5%, 72px);
+  margin-left: auto;
+}
+
+.chat-layout:has(.empty-composer) .empty-hint,
+.chat-layout:has(.empty-composer) .empty-logo {
+  color: var(--color-text);
+}
+
+.chat-layout:has(.empty-composer) .empty-logo path[fill="#0A7AFF" i] {
+  fill: var(--color-accent);
+}
+
+section.con:has(.empty-composer) .empty-toggles {
+  color: var(--color-text);
+}
+
+section.con:has(.empty-composer) .empty-toggles .ui-icon-button:hover {
+  background: color-mix(in srgb, var(--color-text) 10%, transparent);
+}
+
+html[data-kimi-resolved-theme="dark"] .chat-layout:has(.empty-composer) .empty-hint,
+html[data-kimi-resolved-theme="dark"] section.con:has(.empty-composer) .empty-toggles {
+  text-shadow: 0 1px 10px rgba(4, 9, 28, 0.5);
+}
+
+.chat-layout:has(.empty-composer) .empty-composer .composer-card {
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  box-shadow: 0 18px 55px rgba(4, 9, 28, 0.24), 0 2px 10px rgba(4, 9, 28, 0.12);
+  backdrop-filter: blur(22px) saturate(125%);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+}
+
+html[data-kimi-resolved-theme="dark"] .chat-layout:has(.empty-composer) .empty-composer .composer-card {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+html[data-kimi-sidebars="auto"][data-kimi-palette="ready"] aside.side,
+html[data-kimi-sidebars="auto"][data-kimi-palette="ready"] aside.session-info {
+  color: var(--kimi-sidebar-text);
+}
+
+html[data-kimi-sidebars="auto"][data-kimi-palette="ready"] aside.side {
+  --color-bg: var(--kimi-left-bg);
+  --color-surface: var(--kimi-left-surface);
+  --color-surface-raised: var(--kimi-left-raised);
+  --color-surface-sunken: var(--kimi-left-sunken);
+  --color-text: var(--kimi-left-text);
+  --color-text-muted: var(--kimi-left-muted);
+  --color-text-faint: var(--kimi-left-faint);
+  --color-line: var(--kimi-left-line);
+  --color-line-strong: var(--kimi-left-line-strong);
+  --color-hover: var(--kimi-left-hover);
+  --color-active: var(--kimi-left-active);
+  --kimi-sidebar-text: var(--kimi-left-text);
+  background: var(--kimi-left-bg) !important;
+  border-color: var(--kimi-left-line);
+}
+
+html[data-kimi-sidebars="auto"][data-kimi-palette="ready"] aside.side .sidebar-actions,
+html[data-kimi-sidebars="auto"][data-kimi-palette="ready"] aside.side .side-footer {
+  background: var(--kimi-left-bg);
+  border-color: var(--kimi-left-line);
+}
+
+html[data-kimi-sidebars="auto"][data-kimi-palette="ready"] aside.side .folder-drop-overlay {
+  background: color-mix(in srgb, var(--kimi-left-bg) 88%, transparent);
+}
+
+html[data-kimi-sidebars="auto"][data-kimi-palette="ready"] aside.session-info {
+  --color-bg: var(--kimi-right-bg);
+  --color-surface: var(--kimi-right-surface);
+  --color-surface-raised: var(--kimi-right-raised);
+  --color-surface-sunken: var(--kimi-right-sunken);
+  --color-text: var(--kimi-right-text);
+  --color-text-muted: var(--kimi-right-muted);
+  --color-text-faint: var(--kimi-right-faint);
+  --color-line: var(--kimi-right-line);
+  --color-line-strong: var(--kimi-right-line-strong);
+  --color-hover: var(--kimi-right-hover);
+  --color-active: var(--kimi-right-active);
+  --kimi-sidebar-text: var(--kimi-right-text);
+  background: var(--kimi-right-bg) !important;
+  border-color: var(--kimi-right-line);
+}
+
+html[data-kimi-chat-background] body:has(.chat-layout .chat) {
+  background-color: var(--kimi-chat-bg);
+  background-position: var(--kimi-chat-position);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+html[data-kimi-chat-background="image"] body:has(.chat-layout .chat) {
+  background-image:
+    linear-gradient(var(--kimi-chat-overlay), var(--kimi-chat-overlay)),
+    var(--kimi-home-image);
+}
+
+html[data-kimi-chat-background="color"] body:has(.chat-layout .chat) {
+  background-image: none;
+}
+
+body:has(.chat-layout .chat) #app,
+body:has(.chat-layout .chat) .app,
+body:has(.chat-layout .chat) section.con {
+  background: transparent;
+}
+
+.chat-layout:has(.chat) {
+  background: transparent;
+}
+
+.chat-layout:has(.chat) .chat-main,
+section.con:has(.chat) .chat-header {
+  --color-bg: var(--kimi-chat-bg);
+  --color-surface: var(--kimi-chat-surface);
+  --color-surface-raised: var(--kimi-chat-raised);
+  --color-surface-sunken: var(--kimi-chat-sunken);
+  --color-text: var(--kimi-chat-text);
+  --color-text-muted: var(--kimi-chat-muted);
+  --color-text-faint: var(--kimi-chat-faint);
+  --color-line: var(--kimi-chat-line);
+  --color-line-strong: var(--kimi-chat-line-strong);
+  --color-hover: var(--kimi-chat-hover);
+  --color-active: var(--kimi-chat-active);
+  color: var(--kimi-chat-text);
+}
+
+section.con:has(.chat) .chat-header {
+  background: color-mix(in srgb, var(--kimi-chat-bg) 86%, transparent);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+}
+
+.chat-layout:has(.chat) .composer-card {
+  background: color-mix(in srgb, var(--kimi-chat-surface) 90%, transparent);
+  border-color: var(--kimi-chat-line);
+  box-shadow: 0 14px 42px rgba(4, 9, 28, 0.16);
+  backdrop-filter: blur(22px) saturate(125%);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+}
+
+@media (max-width: 900px) {
+  .chat-layout:has(.empty-composer) .content-wrap.align-center {
+    width: min(560px, calc(100% - 32px));
+    max-width: min(560px, calc(100% - 32px));
+    margin-right: auto;
+    margin-left: 16px;
+  }
+
+  html[data-kimi-content-side="right"] .chat-layout:has(.empty-composer) .content-wrap.align-center {
+    margin-right: 16px;
+    margin-left: auto;
+  }
+}
+
+#kimi-custom-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  overflow: hidden;
+  background: #080e22;
+  color: #f7f5ff;
+  font-family: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 420ms ease, visibility 420ms ease;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#kimi-custom-splash.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#kimi-custom-splash .kimi-splash__wallpaper {
+  position: absolute;
+  inset: -3%;
+  background: var(--kimi-home-image) var(--kimi-home-position) / cover no-repeat;
+  opacity: 0;
+  filter: saturate(0.82) brightness(0.72);
+  transform: scale(1.035);
+  animation: kimi-splash-art 1800ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+#kimi-custom-splash .kimi-splash__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 43%, rgba(112, 117, 202, 0.17), transparent 32%),
+    linear-gradient(90deg, rgba(5, 9, 25, 0.93) 0%, rgba(5, 9, 25, 0.74) 46%, rgba(5, 9, 25, 0.42) 100%);
+}
+
+#kimi-custom-splash .kimi-splash__content {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  display: flex;
+  width: min(360px, 80vw);
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+}
+
+#kimi-custom-splash .kimi-splash__emblem {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  margin-bottom: 26px;
+  animation: kimi-splash-emblem 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+#kimi-custom-splash .kimi-splash__orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: kimi-splash-orbit 14s linear infinite;
+}
+
+#kimi-custom-splash .kimi-splash__orbit-circle {
+  fill: none;
+  stroke: rgba(215, 214, 255, 0.36);
+  stroke-width: 0.8;
+  stroke-dasharray: 2 7;
+}
+
+#kimi-custom-splash .kimi-splash__orbit-star {
+  fill: #e9dcae;
+  filter: drop-shadow(0 0 5px rgba(233, 220, 174, 0.8));
+}
+
+#kimi-custom-splash .kimi-splash__moon {
+  position: absolute;
+  top: 19px;
+  left: 21px;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f6f2ff 8%, #b8b8e8 68%, #777fb7 100%);
+  box-shadow: 0 0 34px rgba(190, 190, 244, 0.2);
+}
+
+#kimi-custom-splash .kimi-splash__moon::after {
+  position: absolute;
+  top: -5px;
+  left: 15px;
+  width: 59px;
+  height: 59px;
+  border-radius: 50%;
+  background: #10162e;
+  content: "";
+}
+
+#kimi-custom-splash .kimi-splash__letter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 29px;
+  font-weight: 400;
+  line-height: 1;
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.38);
+  transform: translate(-58%, -50%);
+}
+
+#kimi-custom-splash .kimi-splash__wordmark {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  opacity: 0;
+  animation: kimi-splash-copy 700ms 220ms ease forwards;
+}
+
+#kimi-custom-splash .kimi-splash__subtitle {
+  margin-top: 12px;
+  color: rgba(228, 227, 248, 0.62);
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  opacity: 0;
+  animation: kimi-splash-copy 700ms 380ms ease forwards;
+}
+
+#kimi-custom-splash .kimi-splash__progress {
+  width: 116px;
+  height: 1px;
+  margin-top: 34px;
+  overflow: hidden;
+  background: rgba(224, 222, 255, 0.14);
+  opacity: 0;
+  animation: kimi-splash-copy 500ms 450ms ease forwards;
+}
+
+#kimi-custom-splash .kimi-splash__progress::after {
+  display: block;
+  width: 52%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #d9d5ff, transparent);
+  content: "";
+  animation: kimi-splash-progress 1150ms ease-in-out infinite;
+}
+
+#kimi-custom-splash .kimi-splash__skip {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+  color: rgba(232, 230, 250, 0.36);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+@keyframes kimi-splash-art {
+  to {
+    opacity: 0.52;
+    transform: scale(1);
+  }
+}
+
+@keyframes kimi-splash-emblem {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes kimi-splash-copy {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kimi-splash-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes kimi-splash-progress {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(220%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #kimi-custom-splash,
+  #kimi-custom-splash.is-leaving {
+    transition-duration: 120ms;
+  }
+
+  #kimi-custom-splash *,
+  #kimi-custom-splash *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
